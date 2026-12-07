@@ -144,9 +144,14 @@ class MainActivity : AppCompatActivity(), ScreenCaptureService.ServiceListener {
             }
         }
 
+        // Open Hotspot / Tethering Settings directly
+        binding.btnOpenHotspotSettings.setOnClickListener {
+            NetworkUtils.openHotspotSettings(this)
+        }
+
         binding.btnRefreshWifi.setOnClickListener {
             updateWifiInfo()
-            Toast.makeText(this, "Informasi Wi-Fi diperbarui", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Informasi jaringan diperbarui", Toast.LENGTH_SHORT).show()
         }
 
         binding.btnToggleSender.setOnClickListener {
@@ -196,17 +201,16 @@ class MainActivity : AppCompatActivity(), ScreenCaptureService.ServiceListener {
     }
 
     private fun updateWifiInfo() {
-        val ip = NetworkUtils.getWifiIpAddress(this)
-        val isConnected = NetworkUtils.isWifiConnected(this)
+        val connInfo = NetworkUtils.getConnectionInfo(this)
 
-        if (isConnected && ip != null) {
-            binding.tvWifiStatus.text = "Wi-Fi Terhubung"
+        if (connInfo.isConnected && connInfo.ipAddress != null) {
+            binding.tvWifiStatus.text = connInfo.statusText
             binding.tvWifiStatus.setTextColor(Color.parseColor("#10B981"))
-            binding.tvLocalIp.text = "IP HP Ini: $ip"
+            binding.tvLocalIp.text = "IP HP Ini: ${connInfo.ipAddress}"
         } else {
-            binding.tvWifiStatus.text = "Wi-Fi Tidak Terhubung"
+            binding.tvWifiStatus.text = "Wi-Fi / Hotspot Tidak Terhubung"
             binding.tvWifiStatus.setTextColor(Color.parseColor("#EF4444"))
-            binding.tvLocalIp.text = "Pastikan kedua HP terhubung ke Wi-Fi yang sama"
+            binding.tvLocalIp.text = "Nyalakan Wi-Fi atau Hotspot Pribadi"
         }
     }
 
@@ -266,7 +270,7 @@ class MainActivity : AppCompatActivity(), ScreenCaptureService.ServiceListener {
             binding.tvSenderStatus.setTextColor(Color.parseColor("#EF4444"))
 
             binding.tvSenderInstruction.text =
-                "Tekan tombol di bawah untuk mulai membagikan layar HP ini ke HP lain di jaringan Wi-Fi."
+                "Tekan tombol di bawah untuk mulai membagikan layar HP ini ke HP lain di jaringan Wi-Fi / Hotspot."
 
             binding.btnToggleSender.text = "Mulai Kirim Layar"
             binding.btnToggleSender.setBackgroundColor(Color.parseColor("#2196F3"))

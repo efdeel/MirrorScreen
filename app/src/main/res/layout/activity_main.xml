@@ -33,7 +33,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Wi-Fi Network Status Card -->
+            <!-- Network Status Card (Wi-Fi / Hotspot) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -46,52 +46,70 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
+                    android:orientation="vertical"
                     android:padding="16dp">
 
-                    <ImageView
-                        android:id="@+id/ivWifiIcon"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:contentDescription="Wi-Fi"
-                        android:src="@android:drawable/ic_dialog_info"
-                        app:tint="#2196F3" />
-
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
 
-                        <TextView
-                            android:id="@+id/tvWifiStatus"
+                        <ImageView
+                            android:id="@+id/ivWifiIcon"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:contentDescription="Wi-Fi / Hotspot"
+                            android:src="@android:drawable/ic_dialog_info"
+                            app:tint="#2196F3" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvWifiStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Memeriksa Jaringan..."
+                                android:textColor="#1F2937"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvLocalIp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="IP HP Ini: --"
+                                android:textColor="#6B7280"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRefreshWifi"
+                            style="@style/Widget.Material3.Button.IconButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Wi-Fi Terhubung"
-                            android:textColor="#1F2937"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvLocalIp"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="IP HP Ini: 192.168.1.XX"
-                            android:textColor="#6B7280"
-                            android:textSize="13sp" />
+                            android:contentDescription="Refresh IP"
+                            app:icon="@android:drawable/ic_popup_sync"
+                            app:iconTint="#2196F3" />
                     </LinearLayout>
 
+                    <!-- Quick Button to Open Hotspot / Tethering Settings -->
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnRefreshWifi"
-                        style="@style/Widget.Material3.Button.IconButton"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/btnOpenHotspotSettings"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:contentDescription="Refresh IP"
-                        app:icon="@android:drawable/ic_popup_sync"
-                        app:iconTint="#2196F3" />
+                        android:layout_marginTop="12dp"
+                        android:text="🔥 Buka Pengaturan Hotspot / Wi-Fi"
+                        android:textSize="13sp"
+                        app:cornerRadius="8dp" />
+
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -188,6 +206,42 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- No Wi-Fi Hotspot Solution Guide Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="#EFF6FF"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#3B82F6"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="💡 Solusi Tanpa Wi-Fi Router (Bebas Kuota)"
+                            android:textColor="#1E40AF"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Jika tidak ada Wi-Fi, cukup nyalakan Hotspot Pribadi di HP ini, lalu sambungkan HP penerima ke Hotspot HP ini. Data seluler boleh dimatikan!"
+                            android:textColor="#1D4ED8"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Screen Mirroring Control Card -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -215,7 +269,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Bagikan layar HP ini ke HP lain di jaringan Wi-Fi yang sama."
+                            android:text="Bagikan layar HP ini ke HP lain di jaringan Wi-Fi / Hotspot yang sama."
                             android:textColor="#6B7280"
                             android:textSize="13sp" />
 
