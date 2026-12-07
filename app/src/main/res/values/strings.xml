@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Mirror Screen</string>
+    <string name="accessibility_description">Layanan otomatis menekan tombol Cast/Mulai sekarang untuk melewati pop-up konfirmasi perekaman layar.</string>
+</resources>
